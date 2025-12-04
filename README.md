@@ -72,3 +72,4 @@ export default defineConfig([
 ])
 ```
 "# SWC-COLORS-FRONTEND" 
+# SWC-COLORS-FRONTEND

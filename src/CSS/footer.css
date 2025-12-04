@@ -1,0 +1,28 @@
+.designed-by {
+  text-align: center;
+  padding: 15px 0;
+  font-size: 1rem;
+  color: #5c3939;
+
+  letter-spacing: 1px;
+}
+
+.designed-by span {
+  background: linear-gradient(90deg, #6a11cb, #2575fc, #ff7eb3);
+  -webkit-background-clip: text;
+  color: transparent;
+  font-weight: bold;
+  animation: glowText 3s ease infinite;
+}
+
+@keyframes glowText {
+  0% {
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.2);
+  }
+  50% {
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+  }
+  100% {
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.2);
+  }
+}

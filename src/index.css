@@ -1,0 +1,112 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+  background-color: rgb(253, 250, 255);
+}
+body {
+  font-size: 12px;
+  font-family: Helvetica;
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.wrapper header {
+  border: 1px solid #333;
+  padding: 10px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.bxClr {
+  position: relative;
+  background-color: var(--clr);
+  border: none;
+  cursor: pointer;
+  border-radius: 6px;
+  padding: 25px 0;
+  color: #fff;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.bxClr strong {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 5px;
+  color: #fff;
+  font-size: 10px;
+}
+
+.bxClr:after {
+  content: "COPY";
+  display: inline-block;
+  padding: 0.5em 1em;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 6px;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  visibility: hidden;
+  opacity: 0;
+}
+
+.bxClr:hover:after {
+  visibility: visible;
+  opacity: 1;
+}
+
+.bxActive {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--crntClr);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  font-size: 3em;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.bxActive.active {
+  animation: bxActive 1s forwards;
+}
+
+@keyframes bxActive {
+  0% {
+    opacity: 0;
+    visibility: visible;
+    transform: scale(1.2);
+  }
+  30%,
+  60% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.2);
+  }
+}
+
+#copyValue {
+  opacity: 0;
+  position: absolute;
+  left: -9999em;
+  top: -9999em;
+}
