@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { devtools, persist } from "zustand/middleware";
 
-interface ChapelLaneState {
+interface SWCColorsState {
   isAuth: boolean;
   jwt: string;
   isLoading: boolean;
@@ -19,7 +19,7 @@ interface ChapelLaneState {
   resetState: () => void;
 }
 
-export const useChapelLaneStore = create<ChapelLaneState>()(
+export const useSWCColorsStore = create<SWCColorsState>()(
   devtools(
     persist(
       (set) => ({
@@ -80,7 +80,7 @@ export const useChapelLaneStore = create<ChapelLaneState>()(
         },
       }),
       {
-        name: "chapel-lane",
+        name: "swc-colors",
       }
     )
   )

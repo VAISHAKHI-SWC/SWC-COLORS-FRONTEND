@@ -1,3 +1,4 @@
+import { Link, NavLink } from "react-router";
 import "../CSS/navbar.css";
 import logo from "../assets/logo-white1.webp";
 
@@ -13,7 +14,9 @@ const Header = () => {
           {/* <a className="navbar-brand nav-logo" href="/">
             Navbar
           </a> */}
-          <img src={logo} style={{ height: "60px" }} alt="" />
+          <Link to="/">
+            <img src={logo} style={{ height: "60px" }} alt="" />
+          </Link>
 
           <button
             className="navbar-toggler"
@@ -30,15 +33,30 @@ const Header = () => {
             <div className="d-flex">
               <ul className="navbar-nav me-auto mb-2 mb-lg-0">
                 <li className="nav-item">
-                  <a className="nav-link animated-link active" href="#">
+                  <NavLink
+                    className={({ isActive }) =>
+                      isActive
+                        ? "nav-link animated-link active"
+                        : "nav-link animated-link"
+                    }
+                    to="/"
+                    end
+                  >
                     Home
-                  </a>
+                  </NavLink>
                 </li>
 
                 <li className="nav-item">
-                  <a className="nav-link animated-link" href="#">
-                    Link
-                  </a>
+                  <NavLink
+                    to="/count"
+                    className={({ isActive }) =>
+                      isActive
+                        ? "nav-link animated-link active"
+                        : "nav-link animated-link"
+                    }
+                  >
+                    Count
+                  </NavLink>
                 </li>
               </ul>
             </div>
